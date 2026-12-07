@@ -1,4 +1,6 @@
-﻿namespace Planning.Contracts.Model
+﻿using System.Reflection;
+
+namespace Planning.Contracts.Model
 {
     /// <summary>
     /// Моедель сообщения об ошибке
@@ -20,5 +22,7 @@
         /// Источник (метод) ошибки
         /// </summary>
         public string Source { get; }
+
+        public string UserMessage => $"Ошибка при вызове метода {Source}: {Message}";
     }
 }
