@@ -185,10 +185,10 @@ namespace Planning.Service
             {
                 if (!isLocked) await LockUserId(userId);
                 CancellationTokenSource cancellationTokenSource = new CancellationTokenSource(30000);
-                var _scheduleRepo = _serviceProvider.GetRequiredService<DB.Repository.IRepository<DB.Context.Schedule>>();
-                var _projectRepo = _serviceProvider.GetRequiredService<DB.Repository.IRepository<DB.Context.Project>>();
+                var _scheduleRepo = _serviceProvider.GetRequiredService<DB.Repository.IRepository<DB.Model.Schedule>>();
+                var _projectRepo = _serviceProvider.GetRequiredService<DB.Repository.IRepository<DB.Model.Project>>();
                 var userSettingsRepo = _serviceProvider.GetRequiredService<DB.Repository.IRepository<UserSettings>>();
-                var currentSchedules = (await _scheduleRepo.GetAsync(new DB.Context.Filter<DB.Context.Schedule>()
+                var currentSchedules = (await _scheduleRepo.GetAsync(new DB.Context.Filter<DB.Model.Schedule>()
                 {
                     Selector = s => s.UserId == userId && !s.IsClosed
                 }, cancellationTokenSource.Token)).Data.OrderBy(s => s.BeginDate);

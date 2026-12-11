@@ -1,4 +1,5 @@
 ﻿using Planning.DB.Attributes;
+using Planning.DB.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;

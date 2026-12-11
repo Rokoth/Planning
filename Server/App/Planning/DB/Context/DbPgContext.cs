@@ -7,6 +7,7 @@ using System;
 using System.Reflection;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Planning.DB.Model;
 
 namespace Planning.DB.Context
 {
